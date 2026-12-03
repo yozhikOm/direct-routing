@@ -14,12 +14,19 @@ namespace DirectRouting
         public MainWindow()
         {
             InitializeComponent();
-}
+        }
+
         public MainWindow(RouteManager manager, bool isAdministrator, string restoredTarget)
             : this()
         {
             this.manager = manager;
             this.isAdministrator = isAdministrator;
+            StyleTable(preview);
+            StyleTable(rules);
+            var applyColor = applyButton.BackColor;
+            applyButton.EnabledChanged += (_, _) => applyButton.BackColor = applyButton.Enabled
+                ? applyColor
+                : Color.FromArgb(230, 237, 248);
 
             input.TextChanged += (_, _) => ClearPreview();
             rules.SelectedIndexChanged += (_, _) => UpdateControls();
@@ -69,6 +76,44 @@ namespace DirectRouting
 
         private RoutingRule? SelectedRule => rules.SelectedItems.Count == 1
             ? (RoutingRule)rules.SelectedItems[0].Tag : null;
+
+        private static void StyleTable(ListView table)
+        {
+            var widths = table.Columns.Cast<ColumnHeader>().Select(column => column.Width).ToArray();
+            var totalWidth = widths.Sum();
+
+            void FitColumns()
+            {
+                var availableWidth = table.ClientSize.Width;
+                if (availableWidth <= 0)
+                    return;
+
+                for (var index = 0; index < widths.Length - 1; index++)
+                    table.Columns[index].Width = availableWidth * widths[index] / totalWidth;
+
+                // Значение -2 растягивает последний столбец на оставшееся место.
+                table.Columns[widths.Length - 1].Width = -2;
+            }
+
+            table.ClientSizeChanged += (_, _) => FitColumns();
+            table.HandleCreated += (_, _) => FitColumns();
+
+            if (SystemInformation.HighContrast)
+                return;
+
+            table.DrawItem += (_, args) => args.DrawDefault = true;
+            table.DrawSubItem += (_, args) => args.DrawDefault = true;
+            table.DrawColumnHeader += (_, args) =>
+            {
+                using var background = new SolidBrush(Color.FromArgb(235, 241, 250));
+                args.Graphics.FillRectangle(background, args.Bounds);
+                var textBounds = Rectangle.Inflate(args.Bounds, -6, 0);
+                TextRenderer.DrawText(args.Graphics, args.Header.Text, args.Font, textBounds,
+                    Color.FromArgb(51, 71, 102),
+                    TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+            };
+            table.OwnerDraw = true;
+        }
 
         private async Task ShowPreview()
         {

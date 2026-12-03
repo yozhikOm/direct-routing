@@ -13,11 +13,13 @@ namespace DirectRouting
         private TextBox input;
         private Button previewButton;
         private Button applyButton;
+        private TableLayoutPanel previewPanel;
         private Label previewLabel;
         private ListView preview;
         private ColumnHeader previewPrefixColumn;
         private ColumnHeader previewGatewayColumn;
         private ColumnHeader previewInterfaceColumn;
+        private TableLayoutPanel rulesPanel;
         private Label rulesLabel;
         private ListView rules;
         private ColumnHeader ruleTargetColumn;
@@ -30,287 +32,318 @@ namespace DirectRouting
 
         private void InitializeComponent()
         {
-            this.layout = new System.Windows.Forms.TableLayoutPanel();
-            this.inputLabel = new System.Windows.Forms.Label();
-            this.entry = new System.Windows.Forms.TableLayoutPanel();
-            this.input = new System.Windows.Forms.TextBox();
-            this.previewButton = new System.Windows.Forms.Button();
-            this.applyButton = new System.Windows.Forms.Button();
-            this.previewLabel = new System.Windows.Forms.Label();
-            this.preview = new System.Windows.Forms.ListView();
-            this.previewPrefixColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.previewGatewayColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.previewInterfaceColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.rulesLabel = new System.Windows.Forms.Label();
-            this.rules = new System.Windows.Forms.ListView();
-            this.ruleTargetColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.rulePrefixesColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.actions = new System.Windows.Forms.FlowLayoutPanel();
-            this.refreshButton = new System.Windows.Forms.Button();
-            this.deleteButton = new System.Windows.Forms.Button();
-            this.cleanupButton = new System.Windows.Forms.Button();
-            this.status = new System.Windows.Forms.Label();
+            this.layout = new TableLayoutPanel();
+            this.inputLabel = new Label();
+            this.entry = new TableLayoutPanel();
+            this.input = new TextBox();
+            this.previewButton = new Button();
+            this.applyButton = new Button();
+            this.previewPanel = new TableLayoutPanel();
+            this.previewLabel = new Label();
+            this.preview = new ListView();
+            this.previewPrefixColumn = new ColumnHeader();
+            this.previewGatewayColumn = new ColumnHeader();
+            this.previewInterfaceColumn = new ColumnHeader();
+            this.rulesPanel = new TableLayoutPanel();
+            this.rulesLabel = new Label();
+            this.rules = new ListView();
+            this.ruleTargetColumn = new ColumnHeader();
+            this.rulePrefixesColumn = new ColumnHeader();
+            this.actions = new FlowLayoutPanel();
+            this.refreshButton = new Button();
+            this.deleteButton = new Button();
+            this.cleanupButton = new Button();
+            this.status = new Label();
             this.layout.SuspendLayout();
             this.entry.SuspendLayout();
+            this.previewPanel.SuspendLayout();
+            this.rulesPanel.SuspendLayout();
             this.actions.SuspendLayout();
             this.SuspendLayout();
-            // 
+
             // layout
-            // 
             this.layout.ColumnCount = 1;
-            this.layout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.layout.Controls.Add(this.inputLabel, 0, 0);
-            this.layout.Controls.Add(this.entry, 0, 1);
-            this.layout.Controls.Add(this.previewLabel, 0, 2);
-            this.layout.Controls.Add(this.preview, 0, 3);
-            this.layout.Controls.Add(this.rulesLabel, 0, 4);
-            this.layout.Controls.Add(this.rules, 0, 5);
-            this.layout.Controls.Add(this.actions, 0, 6);
-            this.layout.Controls.Add(this.status, 0, 7);
-            this.layout.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.layout.Location = new System.Drawing.Point(0, 0);
+            this.layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            this.layout.Controls.Add(this.entry, 0, 0);
+            this.layout.Controls.Add(this.previewPanel, 0, 1);
+            this.layout.Controls.Add(this.rulesPanel, 0, 2);
+            this.layout.Controls.Add(this.status, 0, 3);
+            this.layout.Dock = DockStyle.Fill;
             this.layout.Name = "layout";
-            this.layout.Padding = new System.Windows.Forms.Padding(20, 14, 20, 12);
-            this.layout.RowCount = 8;
-            this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 42F));
-            this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 58F));
-            this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 72F));
-            this.layout.Size = new System.Drawing.Size(750, 540);
-            this.layout.TabIndex = 0;
-            // 
-            // inputLabel
-            // 
-            this.inputLabel.AutoSize = true;
-            this.inputLabel.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.inputLabel.Location = new System.Drawing.Point(20, 24);
-            this.inputLabel.Margin = new System.Windows.Forms.Padding(0, 10, 0, 5);
-            this.inputLabel.Name = "inputLabel";
-            this.inputLabel.Size = new System.Drawing.Size(205, 23);
-            this.inputLabel.TabIndex = 0;
-            this.inputLabel.Text = "Ссылка, IP или подсеть";
-            // 
+            this.layout.Padding = new Padding(24, 20, 24, 8);
+            this.layout.RowCount = 4;
+            this.layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            this.layout.RowStyles.Add(new RowStyle(SizeType.Percent, 39F));
+            this.layout.RowStyles.Add(new RowStyle(SizeType.Percent, 61F));
+            this.layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+
             // entry
-            // 
             this.entry.AutoSize = true;
+            this.entry.BackColor = Color.White;
             this.entry.ColumnCount = 3;
-            this.entry.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.entry.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.entry.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.entry.Controls.Add(this.input, 0, 0);
-            this.entry.Controls.Add(this.previewButton, 1, 0);
-            this.entry.Controls.Add(this.applyButton, 2, 0);
-            this.entry.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.entry.Location = new System.Drawing.Point(23, 55);
+            this.entry.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            this.entry.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            this.entry.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            this.entry.Controls.Add(this.inputLabel, 0, 0);
+            this.entry.Controls.Add(this.input, 0, 1);
+            this.entry.Controls.Add(this.previewButton, 1, 1);
+            this.entry.Controls.Add(this.applyButton, 2, 1);
+            this.entry.Dock = DockStyle.Fill;
+            this.entry.Margin = new Padding(0, 0, 0, 14);
             this.entry.Name = "entry";
-            this.entry.RowCount = 1;
-            this.entry.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.entry.Size = new System.Drawing.Size(704, 39);
-            this.entry.TabIndex = 1;
-            // 
+            this.entry.Padding = new Padding(18, 12, 18, 12);
+            this.entry.RowCount = 2;
+            this.entry.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            this.entry.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            this.entry.SetColumnSpan(this.inputLabel, 3);
+
+            // inputLabel
+            this.inputLabel.AutoSize = true;
+            this.inputLabel.Font = new Font("Segoe UI Semibold", 14F);
+            this.inputLabel.Margin = new Padding(0, 0, 0, 8);
+            this.inputLabel.Name = "inputLabel";
+            this.inputLabel.Text = "Ссылка, IP или подсеть";
+
             // input
-            // 
             this.input.AccessibleName = "Ссылка, IP или подсеть";
-            this.input.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.input.Location = new System.Drawing.Point(0, 5);
-            this.input.Margin = new System.Windows.Forms.Padding(0, 5, 8, 0);
+            this.input.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            this.input.BackColor = Color.FromArgb(248, 250, 253);
+            this.input.BorderStyle = BorderStyle.FixedSingle;
+            this.input.Font = new Font("Segoe UI", 11F);
+            this.input.Margin = new Padding(0, 3, 12, 3);
             this.input.Name = "input";
-            this.input.Size = new System.Drawing.Size(406, 30);
-            this.input.TabIndex = 0;
-            // 
+            this.input.TabIndex = 1;
+
             // previewButton
-            // 
             this.previewButton.AutoSize = true;
-            this.previewButton.Location = new System.Drawing.Point(417, 3);
-            this.previewButton.MinimumSize = new System.Drawing.Size(0, 33);
+            this.previewButton.BackColor = Color.FromArgb(235, 242, 255);
+            this.previewButton.FlatAppearance.BorderSize = 0;
+            this.previewButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(211, 226, 252);
+            this.previewButton.FlatAppearance.MouseOverBackColor = Color.FromArgb(223, 235, 255);
+            this.previewButton.FlatStyle = FlatStyle.Flat;
+            this.previewButton.Font = new Font("Segoe UI Semibold", 10F);
+            this.previewButton.ForeColor = Color.FromArgb(31, 74, 154);
+            this.previewButton.Margin = new Padding(0, 0, 8, 0);
+            this.previewButton.MinimumSize = new Size(0, 38);
             this.previewButton.Name = "previewButton";
-            this.previewButton.Padding = new System.Windows.Forms.Padding(8, 0, 8, 0);
-            this.previewButton.Size = new System.Drawing.Size(153, 33);
-            this.previewButton.TabIndex = 1;
+            this.previewButton.Padding = new Padding(12, 0, 12, 0);
+            this.previewButton.TabIndex = 2;
             this.previewButton.Text = "Предпросмотр";
-            // 
+            this.previewButton.UseVisualStyleBackColor = false;
+
             // applyButton
-            // 
             this.applyButton.AutoSize = true;
-            this.applyButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(91)))), ((int)(((byte)(170)))));
+            this.applyButton.BackColor = Color.FromArgb(37, 86, 193);
             this.applyButton.FlatAppearance.BorderSize = 0;
-            this.applyButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.applyButton.ForeColor = System.Drawing.Color.White;
-            this.applyButton.Location = new System.Drawing.Point(576, 3);
-            this.applyButton.MinimumSize = new System.Drawing.Size(0, 33);
+            this.applyButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(25, 59, 138);
+            this.applyButton.FlatAppearance.MouseOverBackColor = Color.FromArgb(32, 74, 168);
+            this.applyButton.FlatStyle = FlatStyle.Flat;
+            this.applyButton.Font = new Font("Segoe UI Semibold", 10F);
+            this.applyButton.ForeColor = Color.White;
+            this.applyButton.Margin = new Padding(0);
+            this.applyButton.MinimumSize = new Size(0, 38);
             this.applyButton.Name = "applyButton";
-            this.applyButton.Padding = new System.Windows.Forms.Padding(8, 0, 8, 0);
-            this.applyButton.Size = new System.Drawing.Size(125, 33);
-            this.applyButton.TabIndex = 2;
+            this.applyButton.Padding = new Padding(16, 0, 16, 0);
+            this.applyButton.TabIndex = 3;
             this.applyButton.Text = "Применить";
             this.applyButton.UseVisualStyleBackColor = false;
-            // 
+
+            // previewPanel
+            this.previewPanel.BackColor = Color.White;
+            this.previewPanel.ColumnCount = 1;
+            this.previewPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            this.previewPanel.Controls.Add(this.previewLabel, 0, 0);
+            this.previewPanel.Controls.Add(this.preview, 0, 1);
+            this.previewPanel.Dock = DockStyle.Fill;
+            this.previewPanel.Margin = new Padding(0, 0, 0, 14);
+            this.previewPanel.Name = "previewPanel";
+            this.previewPanel.Padding = new Padding(18, 10, 18, 8);
+            this.previewPanel.RowCount = 2;
+            this.previewPanel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            this.previewPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            this.previewPanel.TabIndex = 1;
+
             // previewLabel
-            // 
             this.previewLabel.AutoSize = true;
-            this.previewLabel.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.previewLabel.Location = new System.Drawing.Point(20, 107);
-            this.previewLabel.Margin = new System.Windows.Forms.Padding(0, 10, 0, 5);
+            this.previewLabel.Font = new Font("Segoe UI Semibold", 12F);
+            this.previewLabel.Margin = new Padding(0, 0, 0, 8);
             this.previewLabel.Name = "previewLabel";
-            this.previewLabel.Size = new System.Drawing.Size(236, 23);
-            this.previewLabel.TabIndex = 2;
             this.previewLabel.Text = "Предпросмотр маршрутов";
-            // 
+
             // preview
-            // 
-            this.preview.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.previewPrefixColumn,
-            this.previewGatewayColumn,
-            this.previewInterfaceColumn});
-            this.preview.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.preview.AccessibleName = "Предпросмотр маршрутов";
+            this.preview.BorderStyle = BorderStyle.None;
+            this.preview.Columns.AddRange(new ColumnHeader[] {
+                this.previewPrefixColumn,
+                this.previewGatewayColumn,
+                this.previewInterfaceColumn
+            });
+            this.preview.Dock = DockStyle.Fill;
             this.preview.FullRowSelect = true;
+            this.preview.HeaderStyle = ColumnHeaderStyle.Nonclickable;
             this.preview.HideSelection = false;
-            this.preview.Location = new System.Drawing.Point(20, 135);
-            this.preview.Margin = new System.Windows.Forms.Padding(0);
+            this.preview.Margin = new Padding(0);
             this.preview.MultiSelect = false;
             this.preview.Name = "preview";
             this.preview.ShowItemToolTips = true;
-            this.preview.Size = new System.Drawing.Size(710, 99);
-            this.preview.TabIndex = 3;
+            this.preview.TabIndex = 1;
             this.preview.UseCompatibleStateImageBehavior = false;
-            this.preview.View = System.Windows.Forms.View.Details;
-            // 
+            this.preview.View = View.Details;
+
             // previewPrefixColumn
-            // 
             this.previewPrefixColumn.Text = "Префикс";
-            this.previewPrefixColumn.Width = 230;
-            // 
+            this.previewPrefixColumn.Width = 220;
+
             // previewGatewayColumn
-            // 
             this.previewGatewayColumn.Text = "Шлюз Wi-Fi";
-            this.previewGatewayColumn.Width = 200;
-            // 
+            this.previewGatewayColumn.Width = 160;
+
             // previewInterfaceColumn
-            // 
             this.previewInterfaceColumn.Text = "Интерфейс";
-            this.previewInterfaceColumn.Width = 180;
-            // 
+            this.previewInterfaceColumn.Width = 270;
+
+            // rulesPanel
+            this.rulesPanel.BackColor = Color.White;
+            this.rulesPanel.ColumnCount = 1;
+            this.rulesPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            this.rulesPanel.Controls.Add(this.rulesLabel, 0, 0);
+            this.rulesPanel.Controls.Add(this.rules, 0, 1);
+            this.rulesPanel.Controls.Add(this.actions, 0, 2);
+            this.rulesPanel.Dock = DockStyle.Fill;
+            this.rulesPanel.Margin = new Padding(0);
+            this.rulesPanel.Name = "rulesPanel";
+            this.rulesPanel.Padding = new Padding(18, 12, 18, 12);
+            this.rulesPanel.RowCount = 3;
+            this.rulesPanel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            this.rulesPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            this.rulesPanel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            this.rulesPanel.TabIndex = 2;
+
             // rulesLabel
-            // 
             this.rulesLabel.AutoSize = true;
-            this.rulesLabel.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.rulesLabel.Location = new System.Drawing.Point(20, 244);
-            this.rulesLabel.Margin = new System.Windows.Forms.Padding(0, 10, 0, 5);
+            this.rulesLabel.Font = new Font("Segoe UI Semibold", 12F);
+            this.rulesLabel.Margin = new Padding(0, 0, 0, 8);
             this.rulesLabel.Name = "rulesLabel";
-            this.rulesLabel.Size = new System.Drawing.Size(197, 23);
-            this.rulesLabel.TabIndex = 4;
             this.rulesLabel.Text = "Сохранённые правила";
-            // 
+
             // rules
-            // 
-            this.rules.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.ruleTargetColumn,
-            this.rulePrefixesColumn});
-            this.rules.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.rules.AccessibleName = "Сохранённые правила";
+            this.rules.BorderStyle = BorderStyle.None;
+            this.rules.Columns.AddRange(new ColumnHeader[] {
+                this.ruleTargetColumn,
+                this.rulePrefixesColumn
+            });
+            this.rules.Dock = DockStyle.Fill;
             this.rules.FullRowSelect = true;
+            this.rules.HeaderStyle = ColumnHeaderStyle.Nonclickable;
             this.rules.HideSelection = false;
-            this.rules.Location = new System.Drawing.Point(20, 272);
-            this.rules.Margin = new System.Windows.Forms.Padding(0);
+            this.rules.Margin = new Padding(0);
             this.rules.MultiSelect = false;
             this.rules.Name = "rules";
             this.rules.ShowItemToolTips = true;
-            this.rules.Size = new System.Drawing.Size(710, 138);
-            this.rules.TabIndex = 5;
+            this.rules.TabIndex = 1;
             this.rules.UseCompatibleStateImageBehavior = false;
-            this.rules.View = System.Windows.Forms.View.Details;
-            // 
+            this.rules.View = View.Details;
+
             // ruleTargetColumn
-            // 
             this.ruleTargetColumn.Text = "Домен, IP или подсеть";
-            this.ruleTargetColumn.Width = 260;
-            // 
+            this.ruleTargetColumn.Width = 270;
+
             // rulePrefixesColumn
-            // 
             this.rulePrefixesColumn.Text = "Префиксы";
-            this.rulePrefixesColumn.Width = 350;
-            // 
+            this.rulePrefixesColumn.Width = 410;
+
             // actions
-            // 
             this.actions.AutoSize = true;
+            this.actions.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             this.actions.Controls.Add(this.refreshButton);
             this.actions.Controls.Add(this.deleteButton);
             this.actions.Controls.Add(this.cleanupButton);
-            this.actions.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.actions.Location = new System.Drawing.Point(23, 413);
+            this.actions.Dock = DockStyle.Fill;
+            this.actions.Margin = new Padding(0, 10, 0, 0);
             this.actions.Name = "actions";
-            this.actions.Size = new System.Drawing.Size(704, 39);
-            this.actions.TabIndex = 6;
-            this.actions.WrapContents = false;
-            // 
+            this.actions.TabIndex = 2;
+            this.actions.WrapContents = true;
+
             // refreshButton
-            // 
             this.refreshButton.AutoSize = true;
-            this.refreshButton.Location = new System.Drawing.Point(3, 3);
-            this.refreshButton.MinimumSize = new System.Drawing.Size(0, 33);
+            this.refreshButton.BackColor = Color.White;
+            this.refreshButton.FlatAppearance.BorderColor = Color.FromArgb(210, 222, 243);
+            this.refreshButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(223, 235, 255);
+            this.refreshButton.FlatAppearance.MouseOverBackColor = Color.FromArgb(241, 246, 255);
+            this.refreshButton.FlatStyle = FlatStyle.Flat;
+            this.refreshButton.ForeColor = Color.FromArgb(31, 74, 154);
+            this.refreshButton.Margin = new Padding(0, 0, 8, 0);
+            this.refreshButton.MinimumSize = new Size(0, 34);
             this.refreshButton.Name = "refreshButton";
-            this.refreshButton.Padding = new System.Windows.Forms.Padding(8, 0, 8, 0);
-            this.refreshButton.Size = new System.Drawing.Size(114, 33);
-            this.refreshButton.TabIndex = 0;
+            this.refreshButton.Padding = new Padding(10, 0, 10, 0);
             this.refreshButton.Text = "Обновить";
-            // 
+            this.refreshButton.UseVisualStyleBackColor = false;
+
             // deleteButton
-            // 
             this.deleteButton.AutoSize = true;
-            this.deleteButton.Location = new System.Drawing.Point(123, 3);
-            this.deleteButton.MinimumSize = new System.Drawing.Size(0, 33);
+            this.deleteButton.BackColor = Color.White;
+            this.deleteButton.FlatAppearance.BorderColor = Color.FromArgb(236, 217, 221);
+            this.deleteButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(250, 225, 228);
+            this.deleteButton.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 241, 243);
+            this.deleteButton.FlatStyle = FlatStyle.Flat;
+            this.deleteButton.ForeColor = Color.FromArgb(151, 42, 61);
+            this.deleteButton.Margin = new Padding(0, 0, 8, 0);
+            this.deleteButton.MinimumSize = new Size(0, 34);
             this.deleteButton.Name = "deleteButton";
-            this.deleteButton.Padding = new System.Windows.Forms.Padding(8, 0, 8, 0);
-            this.deleteButton.Size = new System.Drawing.Size(99, 33);
+            this.deleteButton.Padding = new Padding(10, 0, 10, 0);
             this.deleteButton.TabIndex = 1;
             this.deleteButton.Text = "Удалить";
-            // 
+            this.deleteButton.UseVisualStyleBackColor = false;
+
             // cleanupButton
-            // 
             this.cleanupButton.AutoSize = true;
-            this.cleanupButton.Location = new System.Drawing.Point(228, 3);
-            this.cleanupButton.MinimumSize = new System.Drawing.Size(0, 33);
+            this.cleanupButton.BackColor = Color.White;
+            this.cleanupButton.FlatAppearance.BorderColor = Color.FromArgb(210, 222, 243);
+            this.cleanupButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(223, 235, 255);
+            this.cleanupButton.FlatAppearance.MouseOverBackColor = Color.FromArgb(241, 246, 255);
+            this.cleanupButton.FlatStyle = FlatStyle.Flat;
+            this.cleanupButton.ForeColor = Color.FromArgb(31, 74, 154);
+            this.cleanupButton.Margin = new Padding(0);
+            this.cleanupButton.MinimumSize = new Size(0, 34);
             this.cleanupButton.Name = "cleanupButton";
-            this.cleanupButton.Padding = new System.Windows.Forms.Padding(8, 0, 8, 0);
-            this.cleanupButton.Size = new System.Drawing.Size(186, 33);
+            this.cleanupButton.Padding = new Padding(10, 0, 10, 0);
             this.cleanupButton.TabIndex = 2;
             this.cleanupButton.Text = "Повторить очистку";
-            // 
+            this.cleanupButton.UseVisualStyleBackColor = false;
+
             // status
-            // 
             this.status.AutoEllipsis = true;
-            this.status.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.status.Location = new System.Drawing.Point(23, 455);
+            this.status.Dock = DockStyle.Fill;
+            this.status.ForeColor = Color.FromArgb(68, 85, 111);
+            this.status.Margin = new Padding(2, 10, 2, 0);
             this.status.Name = "status";
-            this.status.Padding = new System.Windows.Forms.Padding(0, 9, 0, 0);
-            this.status.Size = new System.Drawing.Size(704, 73);
-            this.status.TabIndex = 7;
-            // 
+            this.status.TabIndex = 3;
+
             // MainWindow
-            // 
             this.AcceptButton = this.previewButton;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.ClientSize = new System.Drawing.Size(750, 540);
+            this.AutoScaleDimensions = new SizeF(7F, 17F);
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.BackColor = Color.FromArgb(239, 244, 250);
+            this.ClientSize = new Size(850, 620);
             this.Controls.Add(this.layout);
-            this.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(42)))), ((int)(((byte)(58)))));
-            this.MinimumSize = new System.Drawing.Size(640, 480);
+            this.Font = new Font("Segoe UI", 10F);
+            this.ForeColor = Color.FromArgb(26, 40, 63);
+            this.MinimumSize = new Size(640, 535);
             this.Name = "MainWindow";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.StartPosition = FormStartPosition.CenterScreen;
             this.Text = "Прямые маршруты Wi-Fi";
-            this.layout.ResumeLayout(false);
-            this.layout.PerformLayout();
-            this.entry.ResumeLayout(false);
-            this.entry.PerformLayout();
             this.actions.ResumeLayout(false);
             this.actions.PerformLayout();
+            this.rulesPanel.ResumeLayout(false);
+            this.rulesPanel.PerformLayout();
+            this.previewPanel.ResumeLayout(false);
+            this.previewPanel.PerformLayout();
+            this.entry.ResumeLayout(false);
+            this.entry.PerformLayout();
+            this.layout.ResumeLayout(false);
+            this.layout.PerformLayout();
             this.ResumeLayout(false);
-
         }
     }
 }
