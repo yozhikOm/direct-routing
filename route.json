@@ -1,0 +1,276 @@
+{
+    "Rules":  [
+                  {
+                      "Target":  "www.workaem.com",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "176.53.227.178/32",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "secure.tbank.ru",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "178.130.128.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "hh.ru",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "94.124.200.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "ya.ru",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "5.255.255.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     },
+                                     {
+                                         "Prefix":  "77.88.44.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     },
+                                     {
+                                         "Prefix":  "77.88.55.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "yandex.ru",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "5.255.255.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     },
+                                     {
+                                         "Prefix":  "77.88.44.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     },
+                                     {
+                                         "Prefix":  "77.88.55.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "cloud.yandex.ru",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "87.250.250.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "api.cloud.yandex.net",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "84.201.181.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "aistudio.yandex.ru",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "185.206.167.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "getcourse.ru",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "178.248.235.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "getcourse.es",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "185.65.148.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "fs.getcourse.ru",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "87.249.58.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     },
+                                     {
+                                         "Prefix":  "212.41.15.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "getfusion.ru",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "94.228.173.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "drinkit.ru",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "168.113.248.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "dodoteam.ru",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "168.113.248.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "dodo-ai-platform.io",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "168.113.248.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "kinescope.io",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "193.238.46.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "158.160.204.0/24",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "158.160.204.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "188.68.216.0/24",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "188.68.216.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "77.222.40.0/24",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "77.222.40.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "77.222.61.0/24",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "77.222.61.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "79.174.93.56/32",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "79.174.93.56/32",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "82.114.225.0/24",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "82.114.225.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "82.114.225.185/32",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "82.114.225.185/32",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  },
+                  {
+                      "Target":  "85.119.149.0/24",
+                      "Routes":  [
+                                     {
+                                         "Prefix":  "85.119.149.0/24",
+                                         "InterfaceIndex":  12,
+                                         "Gateway":  "192.168.0.1"
+                                     }
+                                 ]
+                  }
+              ],
+    "Owned":  [
+                  {
+                      "Prefix":  "176.53.227.178/32",
+                      "InterfaceIndex":  12,
+                      "Gateway":  "192.168.0.1"
+                  }
+              ]
+}
